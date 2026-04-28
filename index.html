@@ -23,4 +23,147 @@
       border-radius: 30px;
       padding: 40px;
       text-align: center;
-      box-shadow: 0 10
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      animation: float 3s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 20px;
+    }
+
+    .bear img {
+      width: 120px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .buttons {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .yes {
+      background: linear-gradient(45deg, #ff6f91, #ffb6c1);
+      color: white;
+    }
+
+    .yes:hover {
+      transform: scale(1.1);
+    }
+
+    .no {
+      background: white;
+      color: #ff4d6d;
+      border: 2px solid #ff4d6d;
+      position: absolute;
+    }
+
+    .message {
+      margin-top: 20px;
+      color: #ff4d6d;
+      font-size: 20px;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 4s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0.7; }
+      100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 20px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="bear">
+      <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="teddy">
+    </div>
+
+    <h1>WACH KATBGHINI ?</h1>
+
+    <div class="buttons">
+      <button class="yes" onclick="showLove()">AH</button>
+      <button class="no" id="noBtn">LA</button>
+    </div>
+
+    <div class="message" id="message">ANA TANBGHIK BZZZAAAF ❤️</div>
+  </div>
+
+  <audio id="loveSound" src="https://www.fesliyanstudios.com/play-mp3/387"></audio>
+
+  <script>
+    function showLove() {
+      const msg = document.getElementById('message');
+      msg.style.opacity = 1;
+      document.getElementById('loveSound').play();
+    }
+
+    const noBtn = document.getElementById('noBtn');
+
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    });
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+      heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
