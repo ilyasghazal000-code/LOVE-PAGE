@@ -1,11 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WACH KATBGHINI?</title>
-
-  <style>
+  <title>WACH KATBGHINI?</title>  <style>
     body {
       margin: 0;
       font-family: 'Poppins', sans-serif;
@@ -111,26 +108,20 @@
         font-size: 20px;
       }
     }
-  </style>
-</head>
-<body>
-
-  <div class="card">
+  </style></head>
+<body>  <div class="card">
     <div class="bear">
       <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="teddy">
-    </div>
+    </div><h1>WACH KATBGHINI ?</h1>
 
-    <h1>WACH KATBGHINI ?</h1>
+<div class="buttons">
+  <button class="yes" onclick="showLove()">AH</button>
+  <button class="no" id="noBtn">LA</button>
+</div>
 
-    <div class="buttons">
-      <button class="yes" onclick="showLove()">AH</button>
-      <button class="no" id="noBtn">LA</button>
-    </div>
+<div class="message" id="message">ANA TANBGHIK BZZZAAAF ❤️</div>
 
-    <div class="message" id="message">ANA TANBGHIK BZZZAAAF ❤️</div>
-  </div>
-
-  <audio id="loveSound" src="https://www.fesliyanstudios.com/play-mp3/387"></audio>
+  </div><audio id="loveSound" src="https://www.fesliyanstudios.com/play-mp3/387"></audio>
 
   <script>
     function showLove() {
@@ -148,6 +139,7 @@
       noBtn.style.top = y + 'px';
     });
 
+    // hearts animation
     function createHeart() {
       const heart = document.createElement('div');
       heart.classList.add('heart');
@@ -163,7 +155,5 @@
     }
 
     setInterval(createHeart, 300);
-  </script>
-
-</body>
+  </script></body>
 </html>
